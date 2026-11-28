@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 
 const VERSION = {
   number: '1.0',
-  codename: 'Noir',
   date: '28/11/2026',
   base: 'Debian 13.8.0',
 }
@@ -29,9 +28,9 @@ const FEATURES = [
 ]
 
 const RELEASES = [
-  { version: '1.0', codename: 'Noir', date: 'nov 2026', notes: 'Primeira versão estável. Novo instalador e tema escuro.' },
-  { version: '0.9', codename: 'Shadow', date: 'set 2026', notes: 'Release candidate. Kernel 6.12 LTS e melhorias de energia.' },
-  { version: '0.8', codename: 'Trench', date: 'jul 2026', notes: 'Beta pública. Gerenciador de pacotes e loja de apps.' },
+  { version: '1.0', date: 'nov 2026', notes: 'Primeira versão estável. Novo instalador e tema escuro.' },
+  { version: '0.9', date: 'set 2026', notes: 'Release candidate. Kernel 6.12 LTS e melhorias de energia.' },
+  { version: '0.8', date: 'jul 2026', notes: 'Beta pública. Gerenciador de pacotes e loja de apps.' },
 ]
 
 function VideoIntro({ onClose }) {
@@ -60,7 +59,7 @@ function VideoIntro({ onClose }) {
           <span className="dot dot--red" onClick={onClose} title="Fechar" />
           <span className="dot dot--yellow" />
           <span className="dot dot--green" />
-          <span className="intro__title">linkx@noir: ~/intro.mp4</span>
+          <span className="intro__title">linkx@linux: ~/intro.mp4</span>
           <button className="intro__close" onClick={onClose} aria-label="Fechar vídeo">✕</button>
         </div>
         <video
@@ -111,7 +110,7 @@ export default function App() {
       <main>
         <section className="hero">
           <span className="badge">
-            <span className="badge__pulse" /> v{VERSION.number} “{VERSION.codename}” disponível
+            <span className="badge__pulse" /> v{VERSION.number} disponível
           </span>
           <h1 className="hero__title">
             LinkX <span className="accent">Linux</span>
@@ -131,7 +130,7 @@ export default function App() {
 
           <div className="terminal">
             <div><span className="prompt">$</span> uname -a</div>
-            <div className="muted">LinkX {VERSION.number} {VERSION.codename} · {VERSION.base} · x86_64</div>
+            <div className="muted">LinkX {VERSION.number} · {VERSION.base} · x86_64</div>
             <div><span className="prompt">$</span> <span className="cursor" /></div>
           </div>
         </section>
@@ -159,7 +158,7 @@ export default function App() {
                   {i === 0 && <span className="tag">atual</span>}
                 </div>
                 <div className="release__body">
-                  <strong>“{r.codename}”</strong> <span className="muted">· {r.date}</span>
+                  <span className="muted">{r.date}</span>
                   <p>{r.notes}</p>
                 </div>
               </li>
