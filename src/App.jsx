@@ -1,3 +1,5 @@
+// By: Amaury
+
 import { useEffect, useRef, useState } from 'react'
 
 const VERSION = {
@@ -6,7 +8,6 @@ const VERSION = {
   base: 'Debian 13.8.0',
 }
 
-// Troque pela URL real da ISO (ex.: GitHub Releases, SourceForge, servidor próprio)
 const DOWNLOAD_URL = 'https://example.com/linkx-linux-1.0-amd64.iso'
 
 const FEATURES = [

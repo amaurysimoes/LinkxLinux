@@ -107,6 +107,7 @@ Define idioma, título, descrição e carrega as fontes do Google Fonts (Bebas N
 
 ```html
 <!doctype html>
+<!-- By: Amaury -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -142,6 +143,8 @@ Um "X" laranja sobre fundo escuro:
 Normalmente já vem pronto do Vite. Confira se está assim:
 
 ```jsx
+// By: Amaury
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -167,6 +170,8 @@ Contém:
 - **`App`**: menu, hero (título + botões), terminal, Recursos, Versões e rodapé.
 
 ```jsx
+// By: Amaury
+
 import { useEffect, useRef, useState } from 'react'
 
 const VERSION = {
@@ -175,7 +180,6 @@ const VERSION = {
   base: 'Debian 13.8.0',
 }
 
-// Troque pela URL real da ISO (ex.: GitHub Releases, SourceForge, servidor próprio)
 const DOWNLOAD_URL = 'https://example.com/linkx-linux-1.0-amd64.iso'
 
 const FEATURES = [
@@ -340,6 +344,15 @@ export default function App() {
         <span>© 2026 LinkX Linux · Software livre · Lançado em {VERSION.date}</span>
         <span className="footer__by">
           By: <strong>Amaury</strong>
+          <span className="footer__sep">·</span>
+          <a
+            className="footer__link"
+            href="https://amaurydesenvolvedor.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            amaurydesenvolvedor.com.br ↗
+          </a>
         </span>
       </footer>
     </>
@@ -361,6 +374,8 @@ Pontos principais:
 - **`prefers-reduced-motion`**: desativa animações para quem pediu isso no sistema.
 
 ```css
+/* By: Amaury */
+
 :root {
   --bg: #070708;
   --surface: rgba(18, 18, 20, 0.72);
@@ -390,7 +405,6 @@ a { color: inherit; text-decoration: none; }
 .accent { color: var(--accent); }
 .muted { color: var(--muted); }
 
-/* ---------- Background ---------- */
 .bg {
   position: fixed;
   inset: 0;
@@ -409,7 +423,6 @@ a { color: inherit; text-decoration: none; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Nav ---------- */
 .nav {
   position: sticky;
   top: 0;
@@ -444,7 +457,6 @@ a { color: inherit; text-decoration: none; }
 .nav__links a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__links a:not(.btn):hover { color: var(--text); }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -474,7 +486,6 @@ a { color: inherit; text-decoration: none; }
 }
 .btn--ghost:hover { background: rgba(255,255,255,0.09); }
 
-/* ---------- Hero ---------- */
 main { padding: 0 clamp(20px, 6vw, 80px); }
 
 .hero {
@@ -536,7 +547,6 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
   animation: blink 1s steps(1) infinite;
 }
 
-/* ---------- Sections ---------- */
 .section { padding: 80px 0; max-width: 1100px; }
 .section__title {
   font-family: 'Bebas Neue', sans-serif;
@@ -622,8 +632,15 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 }
 .footer__by:hover { opacity: 1; }
 .footer__by strong { color: var(--accent); font-weight: 600; }
+.footer__sep { margin: 0 8px; }
+.footer__link {
+  text-transform: none;
+  letter-spacing: .5px;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.footer__link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-/* ---------- Intro video ---------- */
 .intro {
   position: fixed;
   inset: 0;
@@ -679,7 +696,6 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
   background: #17171a;
 }
 
-/* ---------- Animations ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoom { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
@@ -689,7 +705,6 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
   100% { box-shadow: 0 0 0 0 rgba(245,165,36,0); }
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 720px) {
   .nav__links a:not(.btn) { display: none; }
   .bg {
@@ -712,11 +727,11 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 O site no GitHub Pages fica em um subcaminho (`/LnkLinux/`), então o Vite precisa saber disso para montar os links de imagem, vídeo e favicon:
 
 ```js
+// By: Amaury
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
-// base: o site no GitHub Pages fica em https://amaurysimoes.github.io/LnkLinux/
 export default defineConfig({
   plugins: [react()],
   base: '/LnkLinux/',
