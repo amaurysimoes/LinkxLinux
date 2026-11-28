@@ -117,8 +117,8 @@ export default function App() {
             LinkX <span className="accent">Linux</span>
           </h1>
           <p className="hero__lead">
-            O sistema operacional que trabalha nas sombras. Seguro, leve e sem
-            rastros — feito para quem leva privacidade a sério.
+            O sistema operacional feito para integração e conectividade
+            entre hardware e software.
           </p>
           <div className="hero__cta" id="download">
             <a className="btn btn--primary" href={DOWNLOAD_URL} download>
