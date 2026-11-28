@@ -171,6 +171,15 @@ export default function App() {
         <span>© 2026 LinkX Linux · Software livre · Lançado em {VERSION.date}</span>
         <span className="footer__by">
           By: <strong>Amaury</strong>
+          <span className="footer__sep">·</span>
+          <a
+            className="footer__link"
+            href="https://amaurydesenvolvedor.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            amaurydesenvolvedor.com.br ↗
+          </a>
         </span>
       </footer>
     </>

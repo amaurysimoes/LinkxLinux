@@ -259,6 +259,14 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 }
 .footer__by:hover { opacity: 1; }
 .footer__by strong { color: var(--accent); font-weight: 600; }
+.footer__sep { margin: 0 8px; }
+.footer__link {
+  text-transform: none;
+  letter-spacing: .5px;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.footer__link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ---------- Intro video ---------- */
 .intro {
