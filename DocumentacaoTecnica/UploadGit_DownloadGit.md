@@ -55,6 +55,17 @@ npm install                     # só se package.json mudou
 
 ---
 
+## Publicar no GitHub Pages
+
+Site: **https://amaurysimoes.github.io/LnkLinux/**
+
+1. No GitHub: **Settings → Pages → Source: GitHub Actions** (feito uma vez).
+2. O arquivo `.github/workflows/deploy.yml` faz o build (`npm run build`) e publica a pasta `dist/` a cada `git push` na `main`.
+3. Acompanhe na aba **Actions** do repositório. Leva de 1 a 2 minutos.
+4. O `vite.config.js` precisa ter `base: '/LnkLinux/'` (nome do repositório).
+
+---
+
 ## Dicas
 
 - `node_modules/` e `dist/` **não** vão para o GitHub (estão no `.gitignore`). Sempre rode `npm install` depois de clonar.

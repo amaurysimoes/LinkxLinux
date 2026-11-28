@@ -65,7 +65,7 @@ function VideoIntro({ onClose }) {
         <video
           ref={videoRef}
           className="intro__video"
-          src="/media/Linkx_ahs.mp4"
+          src={`${import.meta.env.BASE_URL}media/Linkx_ahs.mp4`}
           autoPlay
           muted
           playsInline

@@ -50,7 +50,8 @@ Linkx_Linux-site/
 │   └── index.css               # todo o estilo
 ├── index.html                  # HTML base (título, fontes, favicon)
 ├── package.json                # dependências e scripts
-├── vite.config.js              # configuração do Vite
+├── vite.config.js              # configuração do Vite (base do GitHub Pages)
+├── .github/workflows/deploy.yml # publicação automática no GitHub Pages
 ├── .gitignore
 └── README.md
 ```
@@ -233,7 +234,7 @@ function VideoIntro({ onClose }) {
         <video
           ref={videoRef}
           className="intro__video"
-          src="/media/Linkx_ahs.mp4"
+          src={`${import.meta.env.BASE_URL}media/Linkx_ahs.mp4`}
           autoPlay
           muted
           playsInline
@@ -706,13 +707,33 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 
 ---
 
+## 9.1 Configuração do Vite — `vite.config.js`
+
+O site no GitHub Pages fica em um subcaminho (`/LnkLinux/`), então o Vite precisa saber disso para montar os links de imagem, vídeo e favicon:
+
+```js
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+// base: o site no GitHub Pages fica em https://amaurysimoes.github.io/LnkLinux/
+export default defineConfig({
+  plugins: [react()],
+  base: '/LnkLinux/',
+})
+```
+
+> Por isso o vídeo em `App.jsx` usa `import.meta.env.BASE_URL` e não `/media/...` direto.
+
+---
+
 ## 10. Rodar em desenvolvimento
 
 ```bash
 npm run dev
 ```
 
-Abra o endereço mostrado (normalmente http://localhost:5173). Ao salvar qualquer arquivo, a página atualiza sozinha.
+Abra o endereço mostrado (normalmente http://localhost:5173/LnkLinux/). Ao salvar qualquer arquivo, a página atualiza sozinha.
 
 ---
 
@@ -742,9 +763,9 @@ O conteúdo de `dist/` é o site pronto para hospedar (GitHub Pages, Netlify, Ve
 
 ---
 
-## 13. Enviar para o GitHub
+## 13. Enviar para o GitHub e publicar no GitHub Pages
 
-Veja o procedimento em [UploadGit_DownloadGit.md](UploadGit_DownloadGit.md).
+Veja o procedimento (incluindo o workflow `.github/workflows/deploy.yml`) em [UploadGit_DownloadGit.md](UploadGit_DownloadGit.md).
 
 ---
 By: Amaury
