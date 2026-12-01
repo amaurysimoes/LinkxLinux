@@ -55,14 +55,9 @@ npm install                     # só se package.json mudou
 
 ---
 
-## Publicar no GitHub Pages
+## Publicar o site
 
-Site: **https://amaurysimoes.github.io/LinkxLinux/**
-
-1. No GitHub: **Settings → Pages → Source: GitHub Actions** (feito uma vez).
-2. O arquivo `.github/workflows/deploy.yml` faz o build (`npm run build`) e publica a pasta `dist/` a cada `git push` na `main`.
-3. Acompanhe na aba **Actions** do repositório. Leva de 1 a 2 minutos.
-4. O `vite.config.js` precisa ter `base: '/LinkxLinux/'` (nome do repositório).
+A Cloudflare publica sozinha a cada `git push` na `main`. Ver [PostarCloudFlare.md](PostarCloudFlare.md).
 
 ---
 

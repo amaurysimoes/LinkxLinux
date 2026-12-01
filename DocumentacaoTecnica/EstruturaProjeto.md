@@ -50,8 +50,8 @@ Linkx_Linux-site/
 │   └── index.css               # todo o estilo
 ├── index.html                  # HTML base (título, fontes, favicon)
 ├── package.json                # dependências e scripts
-├── vite.config.js              # configuração do Vite (base do GitHub Pages)
-├── .github/workflows/deploy.yml # publicação automática no GitHub Pages
+├── vite.config.js              # configuração do Vite
+├── wrangler.jsonc              # configuração da Cloudflare
 ├── .gitignore
 └── README.md
 ```
@@ -761,7 +761,7 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 
 ## 9.1 Configuração do Vite — `vite.config.js`
 
-Na Cloudflare o site fica na raiz do domínio (`base: '/'`). No GitHub Pages ele fica em `/LinkxLinux/`, e o workflow passa isso no build com `npm run build -- --base=/LinkxLinux/`:
+Na Cloudflare o site fica na raiz do domínio (`base: '/'`):
 
 ```js
 // By: Amaury
@@ -785,7 +785,7 @@ export default defineConfig({
 npm run dev
 ```
 
-Abra o endereço mostrado (normalmente http://localhost:5173/LinkxLinux/). Ao salvar qualquer arquivo, a página atualiza sozinha.
+Abra o endereço mostrado (normalmente http://localhost:5173). Ao salvar qualquer arquivo, a página atualiza sozinha.
 
 ---
 
@@ -796,7 +796,7 @@ npm run build     # gera a pasta dist/
 npm run preview   # testa o build localmente
 ```
 
-O conteúdo de `dist/` é o site pronto para hospedar (GitHub Pages, Netlify, Vercel, servidor próprio etc.).
+O conteúdo de `dist/` é o site pronto para hospedar (publicado na Cloudflare).
 
 ---
 
@@ -815,9 +815,9 @@ O conteúdo de `dist/` é o site pronto para hospedar (GitHub Pages, Netlify, Ve
 
 ---
 
-## 13. Enviar para o GitHub e publicar no GitHub Pages
+## 13. Enviar para o GitHub e publicar na Cloudflare
 
-Veja o procedimento (incluindo o workflow `.github/workflows/deploy.yml`) em [UploadGit_DownloadGit.md](UploadGit_DownloadGit.md).
+Veja [PostarCloudFlare.md](PostarCloudFlare.md) e [UploadGit_DownloadGit.md](UploadGit_DownloadGit.md).
 
 ---
 By: Amaury

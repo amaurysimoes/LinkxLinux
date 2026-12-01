@@ -2,7 +2,7 @@
 
 Guia de como divulgar o site **linkxlinux.com** e a distribuição LinkX Linux, com foco em ações **gratuitas**.
 
-- Site atual: https://amaurysimoes.github.io/LinkxLinux/
+- Site atual: https://linkx-linux.amaury-hs.workers.dev
 - Domínio próprio: **linkxlinux.com** (em configuração)
 - Repositório: https://github.com/amaurysimoes/LinkxLinux
 
@@ -22,32 +22,9 @@ Distro nova só ganha atenção se a pessoa conseguir **baixar e testar**. Antes
 
 ---
 
-## 1. Ligar o domínio linkxlinux.com (grátis no GitHub Pages)
+## 1. Domínio linkxlinux.com
 
-> **Usando a Cloudflare?** Siga [PostarCloudFlare.md](PostarCloudFlare.md) e ignore esta seção. O domínio deve apontar para um lugar só.
-
-**No painel do registrador do domínio, crie os registros DNS:**
-
-| Tipo | Nome | Valor |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | amaurysimoes.github.io |
-
-**No GitHub:**
-
-1. **Settings → Pages → Custom domain**: digite `linkxlinux.com` e salve.
-2. Quando a verificação de DNS ficar verde (pode levar algumas horas), marque **Enforce HTTPS**.
-3. Recomendado: **Settings da conta → Pages → Add a domain** para verificar o domínio. Isso impede que outra pessoa use o domínio no GitHub.
-
-**No código (fazer junto com o DNS):**
-
-- Em `vite.config.js`, trocar `base: '/LinkxLinux/'` por `base: '/'`
-- Criar o arquivo `public/CNAME` contendo apenas: `linkxlinux.com`
-
-> Se trocar o `base` antes do DNS estar pronto, o endereço `amaurysimoes.github.io/LinkxLinux/` para de funcionar.
+Siga [ConfiguracaoSuperDominio.md](ConfiguracaoSuperDominio.md) (Cloudflare).
 
 ---
 

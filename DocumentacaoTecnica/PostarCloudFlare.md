@@ -34,7 +34,7 @@ Clique em **Deploy**. Endereço gerado: `https://linkx-linux.<sua-conta>.workers
 4. **Workers & Pages → linkx-linux → Settings → Domains & Routes → Add → Custom domain** → `linkxlinux.com`
 5. Repita para `www.linkxlinux.com`
 
-HTTPS é automático. Não crie os registros A do GitHub Pages.
+HTTPS é automático.
 
 ---
 
