@@ -165,6 +165,7 @@ Contém:
 
 - **`VERSION`**: número da versão, data e base (Debian 13.8.0). Altere aqui para atualizar o site.
 - **`DOWNLOAD_URL`**: link da ISO. Troque pelo link real.
+- **`DOWNLOAD_ENABLED`**: liga/desliga o download. Com `false`, os botões ficam cinza e aparece o aviso "Em breve". Troque para `true` para reativar.
 - **`FEATURES`** e **`RELEASES`**: textos das seções Recursos e Versões.
 - **`VideoIntro`**: janela estilo terminal que abre automaticamente com o vídeo. Começa **sem som** (navegadores só permitem autoplay mudo), fecha com ✕, "Pular intro", tecla **Esc** ou ao terminar o vídeo.
 - **`App`**: menu, hero (título + botões), terminal, Recursos, Versões e rodapé.
@@ -181,6 +182,9 @@ const VERSION = {
 }
 
 const DOWNLOAD_URL = 'https://example.com/linkx-linux-1.0-amd64.iso'
+
+// Temporariamente desabilitado: troque para true para reativar o download
+const DOWNLOAD_ENABLED = false
 
 const FEATURES = [
   {
@@ -201,10 +205,25 @@ const FEATURES = [
 ]
 
 const RELEASES = [
-  { version: '1.0', date: 'nov 2026', notes: 'Primeira versão estável. Novo instalador e tema escuro.' },
-  { version: '0.9', date: 'set 2026', notes: 'Release candidate. Kernel 6.12 LTS e melhorias de energia.' },
-  { version: '0.8', date: 'jul 2026', notes: 'Beta pública. Gerenciador de pacotes e loja de apps.' },
+  { version: '1.0', date: 'nov 2026', notes: 'Em breve...' },
+  { version: '0.9', date: 'set 2026', notes: 'Desenvolvendo integrações MCP.', iso: 'Em breve .iso disponível' },
+  { version: '0.8', date: 'jul 2026', notes: 'Desenvolvendo recursos de acessibilidade.', iso: 'Em breve .iso disponível' },
 ]
+
+function DownloadButton({ className, children }) {
+  if (!DOWNLOAD_ENABLED) {
+    return (
+      <span className={`${className} btn--disabled`} aria-disabled="true" title="Em breve">
+        {children}
+      </span>
+    )
+  }
+  return (
+    <a className={className} href={DOWNLOAD_URL} download>
+      {children}
+    </a>
+  )
+}
 
 function VideoIntro({ onClose }) {
   const videoRef = useRef(null)
@@ -276,14 +295,14 @@ export default function App() {
           <a href="#recursos">Recursos</a>
           <a href="#versoes">Versões</a>
           <a href="#" onClick={(e) => { e.preventDefault(); setShowIntro(true) }}>Intro</a>
-          <a className="btn btn--primary btn--sm" href={DOWNLOAD_URL} download>Download</a>
+          <DownloadButton className="btn btn--primary btn--sm">Download</DownloadButton>
         </nav>
       </header>
 
       <main>
         <section className="hero">
           <span className="badge">
-            <span className="badge__pulse" /> v{VERSION.number} disponível
+            <span className="badge__pulse" /> v{VERSION.number} {DOWNLOAD_ENABLED ? 'disponível' : 'em breve'}
           </span>
           <h1 className="hero__title">
             LinkX <span className="accent">Linux</span>
@@ -293,13 +312,14 @@ export default function App() {
             entre hardware e software.
           </p>
           <div className="hero__cta" id="download">
-            <a className="btn btn--primary" href={DOWNLOAD_URL} download>
+            <DownloadButton className="btn btn--primary">
               ⬇ Baixar LinkX {VERSION.number} <small>ISO · 64-bit</small>
-            </a>
+            </DownloadButton>
             <button className="btn btn--ghost" onClick={() => setShowIntro(true)}>
               ▶ Assistir intro
             </button>
           </div>
+          {!DOWNLOAD_ENABLED && <p className="hero__soon">Em breve</p>}
 
           <div className="terminal">
             <div><span className="prompt">$</span> uname -a</div>
@@ -333,6 +353,7 @@ export default function App() {
                 <div className="release__body">
                   <span className="muted">{r.date}</span>
                   <p>{r.notes}</p>
+                  {r.iso && <p className="release__iso">{r.iso}</p>}
                 </div>
               </li>
             ))}
@@ -485,6 +506,14 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--border);
 }
 .btn--ghost:hover { background: rgba(255,255,255,0.09); }
+.btn--disabled,
+.btn--disabled:hover {
+  background: #3a3a3d;
+  color: #8d8a86;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
 
 main { padding: 0 clamp(20px, 6vw, 80px); }
 
@@ -527,6 +556,13 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 .hero__title .accent { text-shadow: 0 0 40px rgba(245,165,36,.35); }
 .hero__lead { font-size: 1.15rem; color: #bdb8b1; max-width: 520px; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__soon {
+  margin-top: -12px;
+  color: var(--accent-2);
+  font-size: .85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
 .terminal {
   font-family: 'JetBrains Mono', monospace;
@@ -603,6 +639,7 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
   gap: 6px;
 }
 .release__body p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.release__body .release__iso { color: var(--accent-2); font-size: .85rem; }
 .tag {
   align-self: flex-start;
   font-size: .7rem;
@@ -724,7 +761,7 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 
 ## 9.1 Configuração do Vite — `vite.config.js`
 
-O site no GitHub Pages fica em um subcaminho (`/LnkLinux/`), então o Vite precisa saber disso para montar os links de imagem, vídeo e favicon:
+Na Cloudflare o site fica na raiz do domínio (`base: '/'`). No GitHub Pages ele fica em `/LnkLinux/`, e o workflow passa isso no build com `npm run build -- --base=/LnkLinux/`:
 
 ```js
 // By: Amaury
@@ -734,7 +771,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/LnkLinux/',
+  base: '/',
 })
 ```
 

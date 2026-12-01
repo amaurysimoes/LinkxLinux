@@ -10,6 +10,9 @@ const VERSION = {
 
 const DOWNLOAD_URL = 'https://example.com/linkx-linux-1.0-amd64.iso'
 
+// Temporariamente desabilitado: troque para true para reativar o download
+const DOWNLOAD_ENABLED = false
+
 const FEATURES = [
   {
     icon: '◆',
@@ -29,10 +32,25 @@ const FEATURES = [
 ]
 
 const RELEASES = [
-  { version: '1.0', date: 'nov 2026', notes: 'Primeira versão estável. Novo instalador e tema escuro.' },
-  { version: '0.9', date: 'set 2026', notes: 'Release candidate. Kernel 6.12 LTS e melhorias de energia.' },
-  { version: '0.8', date: 'jul 2026', notes: 'Beta pública. Gerenciador de pacotes e loja de apps.' },
+  { version: '1.0', date: 'nov 2026', notes: 'Em breve...' },
+  { version: '0.9', date: 'set 2026', notes: 'Desenvolvendo integrações MCP.', iso: 'Em breve .iso disponível' },
+  { version: '0.8', date: 'jul 2026', notes: 'Desenvolvendo recursos de acessibilidade.', iso: 'Em breve .iso disponível' },
 ]
+
+function DownloadButton({ className, children }) {
+  if (!DOWNLOAD_ENABLED) {
+    return (
+      <span className={`${className} btn--disabled`} aria-disabled="true" title="Em breve">
+        {children}
+      </span>
+    )
+  }
+  return (
+    <a className={className} href={DOWNLOAD_URL} download>
+      {children}
+    </a>
+  )
+}
 
 function VideoIntro({ onClose }) {
   const videoRef = useRef(null)
@@ -104,14 +122,14 @@ export default function App() {
           <a href="#recursos">Recursos</a>
           <a href="#versoes">Versões</a>
           <a href="#" onClick={(e) => { e.preventDefault(); setShowIntro(true) }}>Intro</a>
-          <a className="btn btn--primary btn--sm" href={DOWNLOAD_URL} download>Download</a>
+          <DownloadButton className="btn btn--primary btn--sm">Download</DownloadButton>
         </nav>
       </header>
 
       <main>
         <section className="hero">
           <span className="badge">
-            <span className="badge__pulse" /> v{VERSION.number} disponível
+            <span className="badge__pulse" /> v{VERSION.number} {DOWNLOAD_ENABLED ? 'disponível' : 'em breve'}
           </span>
           <h1 className="hero__title">
             LinkX <span className="accent">Linux</span>
@@ -121,13 +139,14 @@ export default function App() {
             entre hardware e software.
           </p>
           <div className="hero__cta" id="download">
-            <a className="btn btn--primary" href={DOWNLOAD_URL} download>
+            <DownloadButton className="btn btn--primary">
               ⬇ Baixar LinkX {VERSION.number} <small>ISO · 64-bit</small>
-            </a>
+            </DownloadButton>
             <button className="btn btn--ghost" onClick={() => setShowIntro(true)}>
               ▶ Assistir intro
             </button>
           </div>
+          {!DOWNLOAD_ENABLED && <p className="hero__soon">Em breve</p>}
 
           <div className="terminal">
             <div><span className="prompt">$</span> uname -a</div>
@@ -161,6 +180,7 @@ export default function App() {
                 <div className="release__body">
                   <span className="muted">{r.date}</span>
                   <p>{r.notes}</p>
+                  {r.iso && <p className="release__iso">{r.iso}</p>}
                 </div>
               </li>
             ))}
