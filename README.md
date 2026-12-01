@@ -1,4 +1,4 @@
-# LnkLinux
+# LinkxLinux
 
 Site oficial do **LinkX Linux** — distribuição baseada em Debian 13.8.0.
 

@@ -2,9 +2,9 @@
 
 Guia de como divulgar o site **linkxlinux.com** e a distribuição LinkX Linux, com foco em ações **gratuitas**.
 
-- Site atual: https://amaurysimoes.github.io/LnkLinux/
+- Site atual: https://amaurysimoes.github.io/LinkxLinux/
 - Domínio próprio: **linkxlinux.com** (em configuração)
-- Repositório: https://github.com/amaurysimoes/LnkLinux
+- Repositório: https://github.com/amaurysimoes/LinkxLinux
 
 ---
 
@@ -44,10 +44,10 @@ Distro nova só ganha atenção se a pessoa conseguir **baixar e testar**. Antes
 
 **No código (fazer junto com o DNS):**
 
-- Em `vite.config.js`, trocar `base: '/LnkLinux/'` por `base: '/'`
+- Em `vite.config.js`, trocar `base: '/LinkxLinux/'` por `base: '/'`
 - Criar o arquivo `public/CNAME` contendo apenas: `linkxlinux.com`
 
-> Se trocar o `base` antes do DNS estar pronto, o endereço `amaurysimoes.github.io/LnkLinux/` para de funcionar.
+> Se trocar o `base` antes do DNS estar pronto, o endereço `amaurysimoes.github.io/LinkxLinux/` para de funcionar.
 
 ---
 

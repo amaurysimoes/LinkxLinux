@@ -3,7 +3,7 @@
 Este documento descreve como criar o site **LinkX Linux** do zero, manualmente, apenas com terminal e editor de código.
 
 - **Stack:** Vite + React + CSS puro (sem framework de CSS)
-- **Repositório:** https://github.com/amaurysimoes/LnkLinux
+- **Repositório:** https://github.com/amaurysimoes/LinkxLinux
 
 ---
 
@@ -761,7 +761,7 @@ main { padding: 0 clamp(20px, 6vw, 80px); }
 
 ## 9.1 Configuração do Vite — `vite.config.js`
 
-Na Cloudflare o site fica na raiz do domínio (`base: '/'`). No GitHub Pages ele fica em `/LnkLinux/`, e o workflow passa isso no build com `npm run build -- --base=/LnkLinux/`:
+Na Cloudflare o site fica na raiz do domínio (`base: '/'`). No GitHub Pages ele fica em `/LinkxLinux/`, e o workflow passa isso no build com `npm run build -- --base=/LinkxLinux/`:
 
 ```js
 // By: Amaury
@@ -785,7 +785,7 @@ export default defineConfig({
 npm run dev
 ```
 
-Abra o endereço mostrado (normalmente http://localhost:5173/LnkLinux/). Ao salvar qualquer arquivo, a página atualiza sozinha.
+Abra o endereço mostrado (normalmente http://localhost:5173/LinkxLinux/). Ao salvar qualquer arquivo, a página atualiza sozinha.
 
 ---
 
